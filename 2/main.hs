@@ -11,4 +11,3 @@ maxsteps input path = steps (sortBy key input) path
     key a b = (\[a1, b1] -> compare a1 b1) . map (fromMaybe (-1) . (\x -> elemIndex x "rvbgyo")) $ [a, b]
 
 -- tbm poderia ter usado mod tb, mas pensei instantaneamente em cycle
-  -- usando ghci agr tbm
