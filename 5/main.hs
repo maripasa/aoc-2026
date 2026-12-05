@@ -3,8 +3,8 @@ import Numeric
 import Data.Char
 import qualified Data.Set as S
 
-b4 b i n
-  | length (show res) > 4 = n
+bl lim b i n
+  | length (show res) > lim = n
   | otherwise = res
   where
     res = b i n
@@ -29,16 +29,17 @@ comb n w = go n [[x] | x <- w]
     go 1 acc = acc
     go k acc = acc ++ go (k - 1) [x : xs | x <- w, xs <- acc]
 
-part1 b = sum . nub . map (foldr b 0 ) . comb 3 $ [0..8]
+part1 b l c = sum . nub . map (foldr b 0) . comb c $ [0..l]
 
-part2 b4 = sum . S.toList . e . S.singleton $ 0
+part2 b4 l = sum . S.toList . e . S.singleton $ 0
   where
   e s = if s == s' then s else e s'
     where
-      s' = foldr S.insert s . concat . map (\a -> map (\b -> b4 b a) [0..8]) . S.toList $ s
+      s' = foldr S.insert s . concat . map (\a -> map (\b -> b4 b a) [0..l]) . S.toList $ s
 
 main = do
   input <- readFile "input"
+  let l = length (words input) - 1
   let b = bs input
-  print $ (part1 b, part2 (b4 b))
+  print $ (part1 b l 3, part2 (bl 4 b) l)
 
