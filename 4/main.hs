@@ -1,28 +1,28 @@
-import Data.List
+import Data.List 
 
-instructions :: String -> Int
-instructions barcode
-  | a == ["?"] = 1
-  | otherwise = i c
+instructions barcode = c 1
   where
-    a = map (:[]) . nub $ barcode
-    c = comb (filter (/="?") a) []
-    i (p:ps)
-      | same barcode (cycle p) = length p
-      | otherwise = i ps
+    c n
+      | all same . rotate . chop n $ barcode = n
+      | otherwise = c (n + 1)
 
-same :: String -> String -> Bool
-same [] i = True
-same (b:bs) (i:is)
-  | b == '?'  = same bs is
-  | otherwise = b == i && same bs is
+rotate [] = []
+rotate ks
+  | null heads = []
+  | otherwise  = heads : rotate tails
+  where
+    (heads, tails) = foldr step ([], []) ks
+    step []     acc    = acc
+    step (a:as) (h, t) = (a : h, as : t)
 
-comb :: [String] -> [String] -> [String]
-comb w [] = w ++ comb w w
-comb w ws = n ++ comb w n
-  where 
-    n = [r ++ rs | r<-w , rs<-ws]
+same xs = (length . filter (/='?') . nub $ xs) <= 1
+
+chop n w
+  | length w <= n = [w ++ (take (n - length w) . cycle $ "?")]
+  | otherwise     = x : chop n xs
+  where
+    (x,xs) = splitAt n w
 
 main = do
   input <- readFile "input"
-  return $ sum . map instructions . concat . words $ input
+  return $ instructions . concat . words $ input
