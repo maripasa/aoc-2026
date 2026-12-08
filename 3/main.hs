@@ -1,3 +1,5 @@
+--viável só com -O2, mas viável!
+--TODO: Usar combinações de diagonais
 g g' (x,y) = g' !! x !! y
 
 n (mx,my) (x,y)
